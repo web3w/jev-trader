@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check:seo": "node scripts/check-score-faq-seo.mjs"
+    "check:seo": "node scripts/check-score-faq-seo.mjs",
+    "check:seo:litellm": "node scripts/check-litellm-article-seo.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

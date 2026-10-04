@@ -77,17 +77,40 @@ for (const [locale, path] of [["en", "/faq/jev-polymarket"], ["zh-CN", "/zh/faq/
     expect(main).toContain(`href="${path}"`);
     expect(main).not.toContain('/tools/polymarket');
     const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
-    expect(footer).toContain(`href="${path}"`);
+    // The article remains discoverable in the directory after newer articles replace its footer preview.
+    const previewPaths = faqArticles.filter((article) => article.paths[locale]).slice(0, 3).map((article) => article.paths[locale]);
+    expect(footer.includes(`href="${path}"`)).toBe(previewPaths.includes(path));
     expect(footer).toContain('/tools/polymarket');
   });
 }
 
-test("Chinese directory contains six published articles and excludes the removed comparison", async () => {
+test("Chinese directory contains seven published articles and excludes the removed comparison", async () => {
   const { faqArticles } = await import("../src/app/faq/articles");
-  expect(faqArticles).toHaveLength(6);
+  expect(faqArticles).toHaveLength(7);
   const { default: FaqIndex } = await import("../src/app/faq/FaqIndex");
   const html = renderToStaticMarkup(<FaqIndex locale="zh-CN" />);
   const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? "";
   expect(main).not.toContain("jev-vs-llm");
   for (const article of faqArticles) expect(main).toContain(`href="${article.paths["zh-CN"]}"`);
+});
+
+test("LiteLLM logging is the newest bilingual article without an unpublished Korean link", async () => {
+  const { default: FaqIndex } = await import("../src/app/faq/FaqIndex");
+  expect(faqArticles[0].id).toBe("jev-litellm-logging");
+  expect(faqArticles.filter((article) => article.id === "jev-litellm-logging")).toHaveLength(1);
+  expect(faqArticles[0].paths).toEqual({ en: "/faq/jev-litellm-logging", "zh-CN": "/zh/faq/jev-litellm-logging" });
+  for (const locale of ["en", "zh-CN", "ko"] as const) {
+    const html = renderToStaticMarkup(<FaqIndex locale={locale} />);
+    const main = html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0] ?? "";
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0] ?? "";
+    const path = faqArticles[0].paths[locale];
+    if (path) {
+      expect(main).toContain(`href="${path}"`);
+      const previewPaths = [...footer.matchAll(/<ul data-faq-articles[^>]*>([\s\S]*?)<\/ul>/g)][0]?.[1] ?? "";
+      expect([...previewPaths.matchAll(/href="([^"]+)"/g)].map((match) => match[1])[0]).toBe(path);
+    } else {
+      expect(main).not.toContain("jev-litellm-logging");
+      expect(footer).not.toContain("jev-litellm-logging");
+    }
+  }
 });

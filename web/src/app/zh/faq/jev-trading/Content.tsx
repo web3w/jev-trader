@@ -10,6 +10,7 @@ export default function Content() {
 <blockquote>
 <p>以下按本文核对的源码描述实现。Hyperliquid 使用 HYPE/USDC 真实现货行情和模拟账户；Kuru 保留链上订单代码，但当前页面入口只启动模拟会话。本文不把它描述成已经完成的合约交易系统。</p>
 </blockquote>
+<p>当前看板使用本地规则，真实 Jev 接入仍为 pending。如需通过合成数据离线练习记录类型化决策、未知费用和错误，请阅读<a href="/zh/faq/jev-litellm-logging">用 LiteLLM 记录模拟器的 Jev 决策、费用和错误</a>。</p>
 <h2 id="workflow">一、业务流程：模型回答以后，才轮到执行</h2>
 <p>订单簿是还没有成交的买卖报价清单。程序读取订单簿和近期成交，将它们转换成模型能直接使用的数据。</p>
 <TradingFlow />

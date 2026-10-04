@@ -8,6 +8,7 @@ export default function Content() {
 <p>In jev-trader, Jev handles the decision. The program prepares market data, asks whether buying or selling is more appropriate, and manages limit orders based on the answer and account constraints.</p>
 <p>This guide follows that workflow through the business logic, prompt design, and API fields. The code examples include comments for each field.</p>
 <blockquote><p>This describes the implementation reviewed for the original article. Hyperliquid uses real HYPE/USDC spot market data with a simulated account. Kuru retains on-chain order code, but the current page entry point starts only simulated sessions. This is not presented as a completed contract trading system.</p></blockquote>
+<p>The current dashboard uses local rules; real Jev integration is pending. For a synthetic, offline exercise in recording typed decisions, unknown costs and failures, read <a href="/faq/jev-litellm-logging">Log Simulator Jev Decisions, Costs and Errors with LiteLLM</a>.</p>
 <h2 id="workflow">1. Trading workflow: execution follows the model’s answer</h2>
 <p>An order book lists buy and sell quotes that have not yet been filled. The program reads the order book and recent trades, then converts them into data the model can use.</p>
 <TradingFlow />

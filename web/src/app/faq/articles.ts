@@ -4,6 +4,7 @@ import { articlePaths, articleTitles, articleDescriptions } from "./jev-polymark
 
 import { articlePaths as confidencePaths, articleTitles as confidenceTitles, articleDescriptions as confidenceDescriptions } from "./jev-confidence-trading/routes";
 import { articlePaths as nimblePaths, articleTitles as nimbleTitles, articleDescriptions as nimbleDescriptions } from "./nimble-ollama-vs-jev/routes";
+import { articlePaths as litellmPaths, articleTitles as litellmTitles, articleDescriptions as litellmDescriptions } from "./jev-litellm-logging/routes";
 
 export const faqIndexPaths: Record<Locale, string> = {
   en: "/faq",
@@ -21,6 +22,7 @@ export interface FaqArticle {
 // Keep published articles newest first. Add each new article once, above older entries.
 // List only real pages; do not use section anchors or invent publication dates.
 export const faqArticles: FaqArticle[] = [
+  { id: "jev-litellm-logging", paths: litellmPaths, title: litellmTitles, description: litellmDescriptions },
   { id: "nimble-ollama-vs-jev", paths: nimblePaths, title: nimbleTitles, description: nimbleDescriptions },
   { id: "jev-confidence-trading", paths: confidencePaths, title: confidenceTitles, description: confidenceDescriptions },
   {
